@@ -20,8 +20,8 @@ This project aims to fine-tune a large language model (LLM) — specifically Cod
 
 ## Project Structure
 data/         # Datasets: coding problems, buggy codes
-scripts/      # Fine-tuning, evaluation,utilities
-models/       # Trained models and checkpoints 
-notebooks/    # Experiment notebooks 
+scripts/      # Fine-tuning, evaluation, utilities
+models/       # Trained models and checkpoints
+notebooks/    # Experiment notebooks
 results/      # Evaluation results and reports
 
