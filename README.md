@@ -19,5 +19,9 @@ This project aims to fine-tune a large language model (LLM) — specifically Cod
 - Simple Command-Line Interface (CLI) to interact with the model.
 
 ## Project Structure
-data/ # Datasets: coding problems, buggy codes scripts/ # Fine-tuning, evaluation, utilities models/ # Trained models and checkpoints notebooks/ # Experiment notebooks results/ # Evaluation results and reports
+# Datasets: coding problems, buggy codes scripts/
+# Fine-tuning, evaluation, utilities models/ 
+# Trained models and checkpoints notebooks/ 
+# Experiment notebooks results/
+# Evaluation results and reports
 
