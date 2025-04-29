@@ -72,8 +72,8 @@ The goal is to build an intelligent Python assistant that:
 - Offers automatic bug detection and fixes
 
 ## Contributors
-- AL-EZZ ALDUMAINI (العز الدميني)
-- Bahçeşehir University, AI Capstone Project
+- AL-EZZ ALDUMAINI 
+- Bahçeşehir University, 
 
 ## Token Used
 - Model fine-tuned and hosted using Hugging Face CLI token: ✅ Logged and active
