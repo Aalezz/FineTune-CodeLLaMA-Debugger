@@ -1,0 +1,18 @@
+[
+  {
+    "buggy_code": "def add_numbers(a, b):\n    return a - b  # wrong!",
+    "fixed_code": "def add_numbers(a, b):\n    return a + b"
+  },
+  {
+    "buggy_code": "for i in range(5)\n    print(i)", 
+    "fixed_code": "for i in range(5):\n    print(i)"
+  },
+  {
+    "buggy_code": "if x = 5:\n    print('Five')",
+    "fixed_code": "if x == 5:\n    print('Five')"
+  },
+  {
+    "buggy_code": "def multiply(x, y):\n    return x + y  # wrong operator!",
+    "fixed_code": "def multiply(x, y):\n    return x * y"
+  }
+]
