@@ -59,6 +59,7 @@ trainer = Trainer(
     train_dataset=tokenized_datasets,
     eval_dataset=tokenized_datasets,
 )
+print("✅ Starting training with", len(tokenized_datasets), "samples")
 
 # 9. Train the model
 trainer.train()
