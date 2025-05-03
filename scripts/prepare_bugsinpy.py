@@ -35,4 +35,4 @@ for project in os.listdir(bugsinpy_path):
 with open("bugsinpy_dataset.json", "w", encoding="utf-8") as f_out:
     json.dump(output, f_out, indent=2)
 
-print(f"✅ Extracted {len(output)} buggy/fixed examples!")
+print(f" Extracted {len(output)} buggy/fixed examples!")
