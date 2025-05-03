@@ -13,4 +13,4 @@ formatted_df = df[["input", "target"]]
 # Save as CSV
 formatted_df.to_csv("scripts/prepared_data.csv", index=False)
 
-print("✅ Formatted dataset saved to scripts/prepared_data.csv")
+print(" Formatted dataset saved to scripts/prepared_data.csv")
