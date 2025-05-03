@@ -5,19 +5,19 @@ import pandas as pd
 # 1. Load your custom dataset from CSV
 df = pd.read_csv("scripts/prepared_data.csv")
 
-# 2. Rename columns for clarity and compatibility
+# 2. Rename columns for compatibility
 df = df.rename(columns={"buggy_code": "input", "fixed_code": "target"})
 
 # 3. Convert the DataFrame into a Hugging Face Dataset
 dataset = Dataset.from_pandas(df)
 
-# 4. Load GPT-2 model and tokenizer
+# 4. Load GPT-2 tokenizer and model
 model_name = "gpt2"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-tokenizer.pad_token = tokenizer.eos_token  # Ensure padding is handled
+tokenizer.pad_token = tokenizer.eos_token
 model = AutoModelForCausalLM.from_pretrained(model_name)
 
-# 5. Define the tokenization function
+# 5. Define tokenization function
 def tokenize_function(example):
     inputs = tokenizer(
         example["input"],
@@ -38,9 +38,9 @@ def tokenize_function(example):
 # 6. Tokenize the dataset
 tokenized_datasets = dataset.map(tokenize_function)
 
-# 7. Define training arguments
+# 7. Define training arguments (output saved to D: drive)
 training_args = TrainingArguments(
-    output_dir="./scripts/results",
+    output_dir="D:/fine-tune-results",
     overwrite_output_dir=True,
     per_device_train_batch_size=1,
     per_device_eval_batch_size=1,
@@ -59,11 +59,12 @@ trainer = Trainer(
     train_dataset=tokenized_datasets,
     eval_dataset=tokenized_datasets,
 )
-print("✅ Starting training with", len(tokenized_datasets), "samples")
 
-# 9. Train the model
+# 9. Start training
+print(f"✅ Starting training with {len(tokenized_datasets)} samples...\n")
 trainer.train()
 
-# 10. Save model and tokenizer
-trainer.save_model("./scripts/results")
-tokenizer.save_pretrained("./scripts/results")
+# 10. Save final model and tokenizer
+trainer.save_model("D:/fine-tune-results")
+tokenizer.save_pretrained("D:/fine-tune-results")
+print("\n✅ Training complete. Model saved to D:/fine-tune-results")
