@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load raw JSON dataset
-df = pd.read_json("scripts/bug_fix_dataset.json")
+df = pd.read_json("scripts/bugsinpy_dataset.json")
 
 # Format buggy and fixed code with prompt-style
 df["input"] = "### Buggy:\n" + df["buggy_code"]
