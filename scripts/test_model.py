@@ -8,13 +8,13 @@ config = AutoConfig.from_pretrained("gpt2")
 tokenizer = AutoTokenizer.from_pretrained(model_path, config=config)
 model = AutoModelForCausalLM.from_pretrained(model_path, config=config)
 
-print("✅ Fine-tuned model loaded successfully!\n")
+print(" Fine-tuned model loaded successfully!\n")
 
 while True:
-    prompt = input("🧠 Enter your code prompt (or type 'exit' to quit): ")
+    prompt = input(" Enter your code prompt (or type 'exit' to quit): ")
 
     if prompt.lower() == "exit":
-        print("👋 Goodbye!")
+        print(" Goodbye!")
         break
 
     inputs = tokenizer(prompt, return_tensors="pt")
