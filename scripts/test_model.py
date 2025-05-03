@@ -1,7 +1,6 @@
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 
-# Path to your fine-tuned model
-model_path = "C:/Users/HUAWEI/FineTune-CodeLLaMA-Debugger/scripts/results"
+model_path = "D:/fine-tune-results"
 
 # Load config, tokenizer, model
 config = AutoConfig.from_pretrained("gpt2")
