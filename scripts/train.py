@@ -1,43 +1,58 @@
 from transformers import AutoTokenizer, AutoModelForCausalLM, Trainer, TrainingArguments
-from datasets import load_dataset
+from datasets import Dataset
+import pandas as pd
 
-# 1. Load a small model and tokenizer (GPT-2)
+# 1. Load your custom dataset from CSV
+df = pd.read_csv("scripts/prepared_data.csv")
+
+# 2. Rename columns for clarity and compatibility
+df = df.rename(columns={"buggy_code": "input", "fixed_code": "target"})
+
+# 3. Convert the DataFrame into a Hugging Face Dataset
+dataset = Dataset.from_pandas(df)
+
+# 4. Load GPT-2 model and tokenizer
 model_name = "gpt2"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-tokenizer.pad_token = tokenizer.eos_token  # ✅ Important: fix padding
+tokenizer.pad_token = tokenizer.eos_token  # Ensure padding is handled
 model = AutoModelForCausalLM.from_pretrained(model_name)
 
-# 2. Load a small dataset (1% for testing)
-dataset = load_dataset("code_search_net", "python", split="train[:1%]", trust_remote_code=True)
-
-# 3. Tokenize the dataset
-def tokenize_function(examples):
-    tokens = tokenizer(
-        examples["func_code_string"],
+# 5. Define the tokenization function
+def tokenize_function(example):
+    inputs = tokenizer(
+        example["input"],
         truncation=True,
         padding="max_length",
-        max_length=128,
+        max_length=128
     )
-    tokens["labels"] = tokens["input_ids"].copy()  # ✅ This line fixes training loss!
-    return tokens
+    with tokenizer.as_target_tokenizer():
+        labels = tokenizer(
+            example["target"],
+            truncation=True,
+            padding="max_length",
+            max_length=128
+        )
+    inputs["labels"] = labels["input_ids"]
+    return inputs
 
-tokenized_datasets = dataset.map(tokenize_function, batched=True)
+# 6. Tokenize the dataset
+tokenized_datasets = dataset.map(tokenize_function)
 
-# 4. Set up training arguments
+# 7. Define training arguments
 training_args = TrainingArguments(
-    output_dir="./results",
+    output_dir="./scripts/results",
     overwrite_output_dir=True,
     per_device_train_batch_size=1,
     per_device_eval_batch_size=1,
     num_train_epochs=1,
-    save_strategy="epoch",  # ✅ No evaluation_strategy
+    save_strategy="epoch",
     logging_strategy="steps",
     logging_steps=100,
     report_to="none",
-    save_total_limit=1,
+    save_total_limit=1
 )
 
-# 5. Create Trainer
+# 8. Initialize Trainer
 trainer = Trainer(
     model=model,
     args=training_args,
@@ -45,9 +60,9 @@ trainer = Trainer(
     eval_dataset=tokenized_datasets,
 )
 
-# 6. Train the model
+# 9. Train the model
 trainer.train()
 
-# 7. Save model and tokenizer
-trainer.save_model("./results")
-tokenizer.save_pretrained("./results")
+# 10. Save model and tokenizer
+trainer.save_model("./scripts/results")
+tokenizer.save_pretrained("./scripts/results")
