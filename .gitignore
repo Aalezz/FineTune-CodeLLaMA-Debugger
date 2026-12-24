@@ -4,3 +4,7 @@ __pycache__/
 *.pkl 
 *.pt 
 *.safetensors 
+
+adapters/
+__pycache__/
+.pytest_cache/
