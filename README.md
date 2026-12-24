@@ -1,80 +1,16 @@
-# Fine-Tuning CodeLLaMA for Context-Aware Code Generation and Debugging in Python
+# First experiments with fine-tuning for Python code
 
-## Overview
-This project focuses on fine-tuning a Code LLaMA model to enhance its capabilities in two key areas:
+**Learning project from May 2025, no longer maintained.** For the current work, with a real data set and a separate test set, see [Fine-tuning CodeT5 for Python bug fixing](https://github.com/Aalezz/ine-Tuning-CodeT5-for-Python-Bug-Fixing-with-LoRA-and-Prompt-Tuning).
 
-1. **Context-Aware Code Generation:** Generate Python code from natural language prompts.
-2. **Bug Detection and Debugging:** Automatically identify and fix bugs in provided Python code snippets.
+The repository is named after Code LLaMA because that was the plan. The scripts here use much smaller models, to learn the Hugging Face training tools on an ordinary computer:
 
-## Dataset Used
-### Code Generation Dataset
-- Public datasets such as **CodeSearchNet**, **HumanEval**, and **HuggingFace Code Alpaca** were used to fine-tune for generation.
+| Script | What it does |
+|---|---|
+| `scripts/train.py` | Trains GPT-2 on pairs of buggy and fixed code |
+| `scripts/train_debugging.py` | Trains T5-small on the four examples in `bug_fix_dataset.json` |
+| `scripts/prepare_bugsinpy.py`, `scripts/prepare_dataset.py` | Prepare training pairs |
+| `scripts/test_model.py` | Asks the trained model for a fix |
 
-### Debugging Dataset
-- Buggy/fixed code pairs were extracted from the **BugsInPy** dataset.
-- We created a script `prepare_bugsinpy.py` to extract buggy/fixed examples and save them as `bug_fix_dataset.json`.
+There are no results to report. Four examples are enough to check that training runs, not to teach a model to fix bugs. Some paths in the scripts point to the original computer and need changing before use.
 
-## Results
-### Code Generation Mode
-After running `test_model.py`, the fine-tuned model can:
-- Accept natural language prompts (e.g., "Write a Python function to add two numbers")
-- Generate relevant Python code with docstrings and logic
-
-Example:
-```
-Input: Write a Python function to check if a number is prime.
-Output:
-def is_prime(n):
-    if n <= 1:
-        return False
-    for i in range(2, int(n**0.5)+1):
-        if n % i == 0:
-            return False
-    return True
-```
-
-### Debugging Mode
-After running `train_debugging.py` and testing with `test_debugger.py`, the model:
-- Accepts buggy Python code
-- Outputs a suggested fix
-
-Example:
-```
-Buggy Input:
-def add_numbers(a, b)
-    return a + b
-
-Suggested Fix:
-def add_numbers(a, b):
-    return a + b
-```
-
-## Hugging Face and GitHub Links
-- 🧠 [Hugging Face Model](https://huggingface.co/alezz12/FineTune-CodeLLaMA-Debugger)
-- 🧾 [GitHub Repository](https://github.com/Aalezz/FineTune-CodeLLaMA-Debugger)
-
-## Environment Setup
-To run the project:
-```bash
-pip install -r requirements.txt
-```
-Ensure BugsInPy is cloned and dependencies such as `beautifulsoup4`, `lxml`, `gitpython` are installed.
-
-## How to Use
-- Run `train.py` to fine-tune the generation model
-- Run `test_model.py` to interactively generate Python code
-- Run `train_debugging.py` to fine-tune on debugging data
-- Run `test_debugger.py` to detect and fix bugs interactively
-
-## Project Goal
-The goal is to build an intelligent Python assistant that:
-- Helps developers write code with natural prompts
-- Offers automatic bug detection and fixes
-
-## Contributors
-- AL-EZZ ALDUMAINI 
-- Bahçeşehir University, 
-
-## Token Used
-- Model fine-tuned and hosted using Hugging Face CLI token: ✅ Logged and active
-
+Alezz Aldumaini · Bahçeşehir University
