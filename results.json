@@ -1,0 +1,23 @@
+{
+  "model": "codellama/CodeLlama-7b-Instruct-hf",
+  "train_examples": 60,
+  "validation_examples": 8,
+  "test_examples": 20,
+  "return_input_unchanged": {
+    "exact_match": 0.0,
+    "bleu": 93.65,
+    "returned_unchanged": 1.0
+  },
+  "original": {
+    "exact_match": 0.0,
+    "bleu": 88.56,
+    "returned_unchanged": 0.35
+  },
+  "trainable_parameters_percent": 0.25,
+  "best_epoch": 1,
+  "fine_tuned": {
+    "exact_match": 0.0,
+    "bleu": 89.21,
+    "returned_unchanged": 0.65
+  }
+}
